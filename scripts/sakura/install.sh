@@ -77,6 +77,7 @@ RewriteRule ^\.well-known/acme-challenge/ - [END]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{ENV:HTTPS} !=on
 RewriteRule ^ https://${site_host}%{REQUEST_URI} [R=302,END,NE]
+RewriteRule ^jp/(jp/?)?$ /jp [R=301,END]
 RewriteCond %{HTTP:Accept-Language} (^|,)[[:space:]]*ja([-;,.]|$) [NC]
 RewriteRule ^(index\.html/?)?$ /jp [R=302,END]
 RewriteRule ^(index\.html/?)?$ /en [R=302,END]
