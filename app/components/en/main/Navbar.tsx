@@ -44,7 +44,7 @@ const SocialLinks = ({ linkClassName = "" }: { linkClassName?: string }) => (
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const isHome = pathname === "/en";
   const topHref = isHome ? "#top" : "/en#top";
   const workHref = isHome ? "#work" : "/en#work";

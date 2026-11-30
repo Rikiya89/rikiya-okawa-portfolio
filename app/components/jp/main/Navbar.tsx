@@ -44,7 +44,7 @@ const SocialLinks = ({ linkClassName = "" }: { linkClassName?: string }) => (
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const isHome = pathname === japaneseHomePath;
   const topHref = isHome ? "#top" : `${japaneseHomePath}#top`;
   const workHref = isHome ? "#work" : `${japaneseHomePath}#work`;
