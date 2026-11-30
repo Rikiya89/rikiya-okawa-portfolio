@@ -355,6 +355,7 @@ body {
 .button-secondary:focus-visible,
 .accent-link:focus-visible,
 .site-nav-link:focus-visible,
+.site-language-option:focus-visible,
 .site-social-link:focus-visible,
 .portfolio-footer a:focus-visible {
   outline: 2px solid var(--signal);
@@ -414,14 +415,37 @@ body {
   transition: color 140ms ease-out;
 }
 
-.site-nav-link:last-child {
-  padding-left: 18px;
-  border-left: 1px solid var(--rule);
-}
-
 .site-nav-link:hover,
 .site-nav-link:focus-visible {
   opacity: 1;
+  color: var(--signal);
+}
+
+.site-language-switch {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-family: var(--stack-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.site-language-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.site-language-option[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+a.site-language-option:hover,
+a.site-language-option:focus-visible {
   color: var(--signal);
 }
 
@@ -449,7 +473,7 @@ body {
   vertical-align: 0.28em;
 }
 
-/* Links 1–3 jump to home sections; About and the language switch are page links. */
+/* Mark the About link in the mobile menu. */
 .site-nav-mobile-link:nth-child(n + 4)::before {
   content: "\2192" / "";
 }

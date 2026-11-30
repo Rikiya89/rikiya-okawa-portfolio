@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Socials } from '@/constants';
 import { japaneseHomePath } from '@/lib/siteUrl';
+import LanguageSwitch from '@/components/common/LanguageSwitch';
 import Image from 'next/image';
 import Link from 'next/link';
 import { RxLockClosed } from 'react-icons/rx';
@@ -84,35 +85,8 @@ const Navbar = () => {
             </span>
           </a>
 
-          {/* Hamburger Icon */}
-          <button
-            className="md:hidden"
-            ref={menuButtonRef}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-menu"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className={`h-5 w-5 cursor-pointer transition-transform duration-300 ease-out ${
-                isMenuOpen ? 'rotate-90' : 'rotate-0'
-              }`}
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16m-7 6h7"
-              />
-            </svg>
-          </button>
-
           {/* Menu Items - always visible on PC */}
-          <div className="hidden md:flex w-[440px] lg:w-[560px] items-center justify-between">
+          <div className="hidden min-w-0 flex-1 md:flex md:max-w-[440px] lg:max-w-[560px] items-center justify-between">
             <div className="site-nav-pill flex items-center justify-between w-full h-auto md:mx-4">
               <a href={workHref} className="site-nav-link cursor-pointer">
                 Work
@@ -132,9 +106,6 @@ const Navbar = () => {
               </Link>
               <a href="/about-me_jp" className="site-nav-link cursor-pointer">
                 About
-              </a>
-              <a href={enHref} className="site-nav-link cursor-pointer">
-                English
               </a>
             </div>
           </div>
@@ -158,18 +129,42 @@ const Navbar = () => {
               <a href="/about-me_jp" onClick={() => setIsMenuOpen(false)} className="site-nav-mobile-link block px-[var(--margin)] py-3 font-panno text-[20px] font-medium tracking-[-0.02em] animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
                 About
               </a>
-              <a href={enHref} onClick={() => setIsMenuOpen(false)} className="site-nav-mobile-link block px-[var(--margin)] py-3 font-panno text-[20px] font-medium tracking-[-0.02em] animate-fadeInUp" style={{ animationDelay: '0.25s' }}>
-                English
-              </a>
               <div className="flex gap-2 px-[calc(var(--margin)-6px)] py-2 border-t border-[var(--rule)] animate-fadeInUp" style={{ animationDelay: '0.3s' }}>
                 <SocialLinks linkClassName="inline-flex items-center justify-center min-h-[44px] min-w-[44px]" />
               </div>
             </div>
           )}
 
-          {/* Social Icons */}
-          <div className="hidden md:flex gap-2 items-center">
-            <SocialLinks />
+          <div className="flex shrink-0 items-center gap-1 md:gap-3">
+            <div className="hidden md:flex gap-2 items-center">
+              <SocialLinks />
+            </div>
+            <LanguageSwitch current="ja" alternateHref={enHref} />
+            <button
+              className="md:hidden"
+              ref={menuButtonRef}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className={`h-5 w-5 cursor-pointer transition-transform duration-300 ease-out ${
+                  isMenuOpen ? 'rotate-90' : 'rotate-0'
+                }`}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16m-7 6h7"
+                />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
