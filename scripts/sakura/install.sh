@@ -48,15 +48,13 @@ test -f "$site/clientworks.txt" && test -f "$site/clientworks_jp.txt"
 
 write_auth() {
   cat <<AUTH
-<If "%{HTTPS} == 'on' || reqenv('HTTPS') == 'on'">
-    AuthType Basic
-    AuthName "Secure Area"
-    AuthUserFile "$auth_file"
+AuthType Basic
+AuthName "Secure Area"
+AuthUserFile "$auth_file"
+<RequireAll>
+    Require expr "%{HTTPS} == 'on' || reqenv('HTTPS') == 'on'"
     Require valid-user
-</If>
-<Else>
-    Require all denied
-</Else>
+</RequireAll>
 Header always set Cache-Control "private, no-store"
 Header always merge Vary Authorization
 AUTH
