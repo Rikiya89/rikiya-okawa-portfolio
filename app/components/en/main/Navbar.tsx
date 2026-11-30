@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Socials } from '@/constants';
+import { japaneseHomePath } from '@/lib/siteUrl';
 import Image from 'next/image';
 import Link from 'next/link';
 import { RxLockClosed } from 'react-icons/rx';
@@ -14,7 +15,7 @@ const toJapaneseHref = (pathname: string) => {
   if (pathname.startsWith("/clientworks")) return pathname.replace(/^\/clientworks/, "/clientworks_jp");
   if (pathname === "/aboutme") return "/about-me_jp";
   if (pathname === "/guardians_en") return "/guardians_jp";
-  return "/jp";
+  return japaneseHomePath;
 };
 
 const SocialLinks = ({ linkClassName = "" }: { linkClassName?: string }) => (

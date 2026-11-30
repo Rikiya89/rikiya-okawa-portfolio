@@ -1,5 +1,5 @@
 import { Socials } from "@/constants";
-import { siteUrl } from "@/lib/siteUrl";
+import { japaneseHomePath, siteUrl } from "@/lib/siteUrl";
 
 // schema.org Person: ties the kanji and romaji spellings to one entity for search engines.
 export default function PersonJsonLd({ lang }: { lang: "en" | "ja" }) {
@@ -10,7 +10,7 @@ export default function PersonJsonLd({ lang }: { lang: "en" | "ja" }) {
     alternateName: lang === "ja"
       ? ["Rikiya Okawa", "大川 力也", "おおかわりきや", "オオカワリキヤ"]
       : ["大川力也", "大川 力也", "おおかわりきや", "オオカワリキヤ"],
-    url: `${siteUrl}/${lang === "ja" ? "jp" : "en"}`,
+    url: `${siteUrl}${lang === "ja" ? japaneseHomePath : "/en"}`,
     jobTitle: lang === "ja" ? "フロントエンドエンジニア" : "Front-end Engineer / Creative Developer",
     sameAs: Socials.map((s) => s.link),
   };

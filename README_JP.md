@@ -147,6 +147,7 @@ bash scripts/sakura/upload.sh
 `/clientworks`、`/clientworks_jp` および各パスの `.html`・`.txt` で、未認証時に `401`、認証後に `200` が返ることを確認します。
 本番ドメインを切り替えたら、同じ確認を本番URLでも行います。
 さくら向けビルドでは、制作実績カードをクリックすると作品ページが開きます。
+日本語トップは `/`、英語トップは `/en` で公開します。旧日本語トップ `/jp` は `/` に転送します。
 
 GitHub Actions は PR と push で lint・通常ビルド・さくら向けビルドを実行します。
 本番切替後、リポジトリの **Settings → Secrets and variables → Actions** に次を設定します。

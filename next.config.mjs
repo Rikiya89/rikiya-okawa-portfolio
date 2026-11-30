@@ -12,7 +12,8 @@ const nextConfig = {
     ? { output: 'export', images: { unoptimized: true }, skipTrailingSlashRedirect: true }
     : { output: 'standalone' }),
   outputFileTracingRoot: __dirname,
-  pageExtensions: sakuraExport ? pageExtensions : ['server.tsx', 'server.ts', ...pageExtensions],
+  pageExtensions: sakuraExport ? ['sakura.tsx', ...pageExtensions] : ['server.tsx', 'server.ts', ...pageExtensions],
+  env: { NEXT_PUBLIC_JAPANESE_HOME_PATH: sakuraExport ? '/' : '/jp' },
   transpilePackages: ['three', '@react-three/fiber', '@react-three/drei'],
 };
 

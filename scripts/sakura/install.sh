@@ -42,7 +42,7 @@ fi
 site="$upload_dir/site"
 mkdir "$site"
 tar -xf "$upload_dir/site.tar.gz" -C "$site"
-test -f "$site/en.html" && test -f "$site/jp.html"
+test -f "$site/index.html" && test -f "$site/en.html"
 test -f "$site/clientworks.html" && test -f "$site/clientworks_jp.html"
 test -f "$site/clientworks.txt" && test -f "$site/clientworks_jp.txt"
 
@@ -63,6 +63,7 @@ AUTH
 cat > "$site/.htaccess" <<APACHE
 Options -Indexes -MultiViews
 DirectorySlash Off
+DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
 Header always set X-Content-Type-Options "nosniff"
@@ -77,13 +78,17 @@ RewriteRule ^\.well-known/acme-challenge/ - [END]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{ENV:HTTPS} !=on
 RewriteRule ^ https://${site_host}%{REQUEST_URI} [R=302,END,NE]
-RewriteRule ^jp/(jp/?)?$ /jp [R=301,END]
-RewriteCond %{HTTP:Accept-Language} (^|,)[[:space:]]*ja([-;,.]|$) [NC]
-RewriteRule ^(index\.html/?)?$ /jp [R=302,END]
-RewriteRule ^(index\.html/?)?$ /en [R=302,END]
+RewriteRule ^jp(?:/jp)?/?$ / [R=301,END]
+RewriteCond %{THE_REQUEST} "[[:space:]]/+index\.html[/[:space:]?]"
+RewriteRule ^index\.html/?$ / [R=301,END]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}/\$1.html -f
 RewriteRule ^(.+?)/?$ \$1.html [L]
+
+<FilesMatch "^opengraph-image-[a-z0-9]+$">
+    ForceType image/png
+</FilesMatch>
+
 <FilesMatch "^\.">
     Require all denied
 </FilesMatch>

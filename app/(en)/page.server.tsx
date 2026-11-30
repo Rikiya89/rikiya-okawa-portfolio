@@ -18,8 +18,6 @@ function resolveLocalePath(acceptLanguage: string | null) {
 }
 
 export default async function RootPage() {
-  if (process.env.SAKURA_STATIC_EXPORT === "1") redirect(DEFAULT_PATH);
-
   const headerList = await headers();
   const acceptLanguage = headerList.get("accept-language");
   redirect(resolveLocalePath(acceptLanguage));

@@ -6,6 +6,7 @@ import type { SiteProject } from "@/lib/siteProjectsJp";
 import ProjectModalContent from "@/components/common/ProjectModalContent";
 import type { ProjectDetails } from "@/lib/projectDetails_jp";
 import { navigateWithFallback } from "@/components/common/navigateWithFallback";
+import { japaneseHomePath } from "@/lib/siteUrl";
 
 type JpProjectDetailProps = {
   project: SiteProject;
@@ -31,9 +32,9 @@ export default function JpProjectDetail({ project, details, inModal = false }: J
 
   const handleClose = () => {
     if (inModal && modalCtl) {
-      modalCtl.closeWith(() => router.replace("/jp", { scroll: false }));
+      modalCtl.closeWith(() => router.replace(japaneseHomePath, { scroll: false }));
     } else {
-      router.replace("/jp", { scroll: false });
+      router.replace(japaneseHomePath, { scroll: false });
     }
   };
 

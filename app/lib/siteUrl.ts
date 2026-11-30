@@ -8,3 +8,4 @@ const resolveSiteUrl = () => {
 };
 
 export const siteUrl = resolveSiteUrl().replace(/\/$/, "");
+export const japaneseHomePath = process.env.NEXT_PUBLIC_JAPANESE_HOME_PATH ?? "/jp";

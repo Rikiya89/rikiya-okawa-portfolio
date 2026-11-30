@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Socials } from '@/constants';
+import { japaneseHomePath } from '@/lib/siteUrl';
 import Image from 'next/image';
 import Link from 'next/link';
 import { RxLockClosed } from 'react-icons/rx';
@@ -43,10 +44,10 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const isHome = pathname === "/jp";
-  const topHref = isHome ? "#top" : "/jp#top";
-  const workHref = isHome ? "#work" : "/jp#work";
-  const labHref = isHome ? "#lab" : "/jp#lab";
+  const isHome = pathname === japaneseHomePath;
+  const topHref = isHome ? "#top" : `${japaneseHomePath}#top`;
+  const workHref = isHome ? "#work" : `${japaneseHomePath}#work`;
+  const labHref = isHome ? "#lab" : `${japaneseHomePath}#lab`;
   const enHref = toEnglishHref(pathname);
 
   useEffect(() => {

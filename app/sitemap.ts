@@ -3,7 +3,7 @@ import { listEnProjects } from "@/lib/siteProjectsEn";
 import { listJpProjects } from "@/lib/siteProjectsJp";
 import { projects as clientProjectsEn } from "@/lib/projects";
 import { projects as clientProjectsJp } from "@/lib/projects_jp";
-import { siteUrl } from "@/lib/siteUrl";
+import { japaneseHomePath, siteUrl } from "@/lib/siteUrl";
 
 export const dynamic = "force-static";
 
@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const enSet = new Set(en.map((p) => p.slug));
 
   const staticPages: MetadataRoute.Sitemap = [
-    ...pair("/en", "/jp"),
+    ...pair("/en", japaneseHomePath),
     ...pair("/aboutme", "/about-me_jp"),
     ...pair("/guardians_en", "/guardians_jp"),
     ...(basicAuthEnabled ? [] : pair("/clientworks", "/clientworks_jp")),

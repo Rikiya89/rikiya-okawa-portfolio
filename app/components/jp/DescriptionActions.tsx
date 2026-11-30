@@ -3,13 +3,14 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePageTransition } from "@/components/common/PageTransition";
 import { navigateWithFallback } from "@/components/common/navigateWithFallback";
+import { japaneseHomePath } from "@/lib/siteUrl";
 
 export default function DescriptionActionsJp({ slug, visitHref }: { slug: string; visitHref?: string | null }) {
   const router = useRouter();
   const ctx = usePageTransition();
   const searchParams = useSearchParams();
   const fromModal = (searchParams?.get("from") ?? "") === "modal";
-  const listTopHref = "/jp#work";
+  const listTopHref = `${japaneseHomePath}#work`;
 
   const leave = (fn: () => void) => {
     if (ctx) ctx.leaveWith(fn);
