@@ -5,8 +5,11 @@ import { projects as clientProjectsEn } from "@/lib/projects";
 import { projects as clientProjectsJp } from "@/lib/projects_jp";
 import { siteUrl } from "@/lib/siteUrl";
 
+export const dynamic = "force-static";
+
 const now = new Date();
-const basicAuthEnabled = Boolean(process.env.BASIC_AUTH_USER && process.env.BASIC_AUTH_PASSWORD);
+const basicAuthEnabled = process.env.SAKURA_STATIC_EXPORT === "1"
+  || Boolean(process.env.BASIC_AUTH_USER && process.env.BASIC_AUTH_PASSWORD);
 
 const abs = (path: string) => `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 const page = (path: string): MetadataRoute.Sitemap[number] => ({ url: abs(path), lastModified: now });

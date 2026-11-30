@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { getEnProject } from "@/lib/siteProjectsEn";
+import { getEnProject, listEnProjects } from "@/lib/siteProjectsEn";
 import { getProjectDetails } from "@/lib/projectDetails";
 import Image from "next/image";
 import { PageTransition } from "@/components/common/PageTransition";
@@ -7,6 +8,10 @@ import DescriptionActions from "@/components/en/DescriptionActions";
 import { notFound } from "next/navigation";
 
 type Params = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return listEnProjects().map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -147,11 +152,13 @@ export default async function DescriptionPage({ params }: Params) {
           </section>
         )}
 
-        <DescriptionActions
-          slug={slug}
-          visitHref={details?.liveUrl ?? (p.url || undefined)}
-          codeHref={details?.codeUrl}
-        />
+        <Suspense>
+          <DescriptionActions
+            slug={slug}
+            visitHref={details?.liveUrl ?? (p.url || undefined)}
+            codeHref={details?.codeUrl}
+          />
+        </Suspense>
       </PageTransition>
     </main>
   );

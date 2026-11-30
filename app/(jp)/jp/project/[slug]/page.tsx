@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JpProjectDetail from "../ProjectDetail";
-import { getJpProject } from "@/lib/siteProjectsJp";
+import { getJpProject, listJpProjects } from "@/lib/siteProjectsJp";
 import { getProjectDetails } from "@/lib/projectDetails_jp";
 import Modal from "@/components/common/Modal";
 import { notFound } from "next/navigation";
@@ -10,6 +10,10 @@ type PageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ m?: string | string[] }>;
 };
+
+export function generateStaticParams() {
+  return listJpProjects().map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -46,7 +50,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function Page({ params, searchParams }: PageProps) {
-  const [{ slug }, { m }] = await Promise.all([params, searchParams]);
+  const { slug } = await params;
+  const m = process.env.SAKURA_STATIC_EXPORT === "1" ? undefined : (await searchParams).m;
   const p = getJpProject(slug);
   if (!p) notFound();
   const details = await getProjectDetails(slug);

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getProject } from "@/lib/projects_jp";
+import { getProject, projects } from "@/lib/projects_jp";
 import { getProjectDetails } from "@/lib/projectDetails_jp";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,6 +8,10 @@ import DescriptionActionsJp from "@/components/clientworks/DescriptionActionsJp"
 import { notFound } from "next/navigation";
 
 type Params = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;

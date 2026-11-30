@@ -1,8 +1,6 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import Navbar from "@/components/en/main/Navbar";
-
-// Client work sits behind Basic Auth in middleware.ts; keep these pages out of static/CDN caching.
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Client Work — Rikiya Okawa",
@@ -14,13 +12,15 @@ export const metadata: Metadata = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
   modal,
 }: {
   children: React.ReactNode;
   modal: React.ReactNode;
 }) {
+  if (process.env.SAKURA_STATIC_EXPORT !== "1") await connection();
+
   return (
     <div lang="en">
       <Navbar />

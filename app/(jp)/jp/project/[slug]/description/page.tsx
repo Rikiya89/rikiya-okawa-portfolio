@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { getJpProject } from "@/lib/siteProjectsJp";
+import { getJpProject, listJpProjects } from "@/lib/siteProjectsJp";
 import { getProjectDetails } from "@/lib/projectDetails_jp";
 import Image from "next/image";
 import { PageTransition } from "@/components/common/PageTransition";
@@ -7,6 +8,10 @@ import DescriptionActionsJp from "@/components/jp/DescriptionActions";
 import { notFound } from "next/navigation";
 
 type Params = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return listJpProjects().map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -113,7 +118,9 @@ export default async function DescriptionPage({ params }: Params) {
           </section>
         )}
 
-        <DescriptionActionsJp slug={slug} visitHref={p.url ?? undefined} />
+        <Suspense>
+          <DescriptionActionsJp slug={slug} visitHref={p.url ?? undefined} />
+        </Suspense>
       </PageTransition>
     </main>
   );

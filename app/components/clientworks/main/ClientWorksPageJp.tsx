@@ -5,19 +5,18 @@ import ClientWorksHeroJp from "./ClientWorksHeroJp";
 import ClientWorksStack from "./ClientWorksStack";
 import SectionHeading from "@/components/en/home/SectionHeading";
 import ClientProjectsList, { ClientProjectCard } from "./ClientProjectsList";
-import { jpClientProjects } from "@/lib/clientProjectsJp";
 import Footer from "@/components/jp/main/Footer";
 
 type ClientWorksPageProps = {
   HeroComponent?: ComponentType;
-  projects?: ClientProjectCard[];
+  projects: ClientProjectCard[];
   projectsHeading?: string;
   basePath?: string;
 };
 
 const ClientWorksPageJp = ({
   HeroComponent = ClientWorksHeroJp,
-  projects = jpClientProjects,
+  projects,
   projectsHeading = "Client Projects",
   basePath = "/clientworks_jp",
 }: ClientWorksPageProps) => {

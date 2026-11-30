@@ -110,6 +110,59 @@ npm run dev
 
 ## デプロイ方法
 
+### さくらのレンタルサーバ
+
+`deploy/sakura` の変更で、同じコードベースからさくら向けの静的サイトを生成できます。
+既存サイトを残したまま、新しいサイトを `www/portfolio-next` に配置します。
+初回確認後に、対象ドメインの Web公開フォルダーを `~/www/portfolio-next` へ変更してください。
+変更前のフォルダーを控えておくと、コントロールパネルで元に戻せます。
+
+初回公開には、さくらで SSH ログインできる契約と公開鍵登録が必要です。
+制作実績の Basic 認証は Apache が処理します。
+SSH でさくらにログインして、初回だけ以下を実行します。
+
+```sh
+mkdir -p "$HOME/.portfolio-auth"
+htpasswd -c "$HOME/.portfolio-auth/htpasswd" YOUR_CLIENT_WORK_USER
+```
+
+`htpasswd` が見つからない場合は、ローカルの `htpasswd` でファイルを生成し、SFTP で同じ場所へ配置します。
+`-c` は新規作成専用です。既存ユーザーの更新や追加では外してください。
+認証ファイルは公開フォルダーの外で、Apache が読める権限にします。
+
+このリポジトリで初回ビルドと転送を実行します。
+SSH ホスト鍵は事前に確認し、ローカルの `known_hosts` へ登録してください。
+
+```sh
+export NEXT_PUBLIC_SITE_URL=https://YOUR_PUBLIC_DOMAIN
+export SAKURA_SSH_HOST=YOUR_SAKURA_SSH_HOST
+export SAKURA_SSH_USER=YOUR_SAKURA_SSH_USER
+npm ci
+npm run build:sakura
+bash scripts/sakura/upload.sh
+```
+
+切替前に、検証用サブドメインを新しいフォルダーへ向けて HTTPS、日英トップ、作品詳細、画像を確認します。
+コントロールパネルで対象ドメインの SSL と HTTPS 転送を有効にします。
+`/clientworks`、`/clientworks_jp` および各パスの `.html`・`.txt` で、未認証時に `401`、認証後に `200` が返ることを確認します。
+本番ドメインを切り替えたら、同じ確認を本番URLでも行います。
+さくら向けビルドでは、制作実績カードをクリックすると作品ページが開きます。
+
+GitHub Actions は PR と push で lint・通常ビルド・さくら向けビルドを実行します。
+本番切替後、リポジトリの **Settings → Secrets and variables → Actions** に次を設定します。
+
+| 種類 | 名前 | 値 |
+| --- | --- | --- |
+| Variable | `SAKURA_SITE_URL` | 本番の HTTPS オリジン |
+| Variable | `SAKURA_SSH_HOST` | さくらの SSH ホスト名 |
+| Variable | `SAKURA_SSH_USER` | さくらの SSH ユーザー名 |
+| Secret | `SAKURA_SSH_KEY` | Actions 専用 SSH 秘密鍵 |
+| Secret | `SAKURA_SSH_KNOWN_HOSTS` | 確認済みの SSH ホスト鍵を含む known_hosts 行 |
+| Variable | `SAKURA_AUTO_DEPLOY` | 確認後に `true` |
+
+`main` に反映後、`main` への push または手動実行で、すべてのチェックが通ると自動転送します。
+前回配信分はサーバーの `~/.portfolio-deploy/release.*/site` に残ります。
+
 ### 1) Vercel
 
 最短で公開・プレビューしたい場合に適しています。

@@ -3,6 +3,14 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   checks:
@@ -30,3 +38,30 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Build for Sakura
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SAKURA_SITE_URL || 'https://example.com' }}
+        run: npm run build:sakura
+
+      - name: Publish to Sakura
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          vars.SAKURA_AUTO_DEPLOY == 'true'
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SAKURA_SITE_URL }}
+          SAKURA_SSH_HOST: ${{ vars.SAKURA_SSH_HOST }}
+          SAKURA_SSH_USER: ${{ vars.SAKURA_SSH_USER }}
+          SAKURA_SSH_KEY: ${{ secrets.SAKURA_SSH_KEY }}
+          SAKURA_SSH_KNOWN_HOSTS: ${{ secrets.SAKURA_SSH_KNOWN_HOSTS }}
+        run: |
+          : "${SAKURA_SSH_KEY:?Missing Sakura deployment key}"
+          : "${SAKURA_SSH_KNOWN_HOSTS:?Missing verified Sakura host key}"
+          umask 077
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SAKURA_SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SAKURA_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          unset SAKURA_SSH_KEY SAKURA_SSH_KNOWN_HOSTS
+          umask 022
+          bash scripts/sakura/upload.sh
