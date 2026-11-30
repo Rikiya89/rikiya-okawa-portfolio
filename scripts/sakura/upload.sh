@@ -23,7 +23,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-test -f out/index.html && test -f out/clientworks.txt
+test -f out/index.html
+test -f out/clientworks.txt
 (umask 077; tar -czf "$archive_dir/site.tar.gz" -C out .)
 remote_upload=$(ssh "${options[@]}" "$ssh_target" 'mktemp -d .portfolio-upload.XXXXXXXX')
 if [[ ! $remote_upload =~ ^\.portfolio-upload\.[a-zA-Z0-9]+$ ]]; then

@@ -1,5 +1,5 @@
 const labels = {
-  ja: { visible: "日本語", spoken: "日本語" },
+  ja: { visible: "JA", spoken: "日本語" },
   en: { visible: "EN", spoken: "English" },
 };
 
@@ -10,16 +10,17 @@ function LanguageOption({ language, href }: { language: Language; href?: string 
 
   if (href) {
     return (
-      <a className="site-language-option" href={href} hrefLang={language} lang={language} aria-label={spoken}>
+      <a className="site-language-option" href={href} hrefLang={language} lang={language}>
         {visible}
+        <span className="sr-only"> {spoken}</span>
       </a>
     );
   }
 
   return (
     <span className="site-language-option" lang={language} aria-current="true">
-      <span aria-hidden="true">{visible}</span>
-      <span className="sr-only">{spoken}</span>
+      {visible}
+      <span className="sr-only"> {spoken}</span>
     </span>
   );
 }

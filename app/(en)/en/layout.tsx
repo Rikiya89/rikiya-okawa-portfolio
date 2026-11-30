@@ -45,8 +45,12 @@ export default function RootLayout({
     <div lang="en">
       <PersonJsonLd lang="en" />
       <Navbar />
-      <Analytics />
-      <SpeedInsights />
+      {process.env.SAKURA_STATIC_EXPORT !== "1" && (
+        <>
+          <Analytics />
+          <SpeedInsights />
+        </>
+      )}
       {children}
       {modal}
     </div>

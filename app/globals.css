@@ -439,9 +439,22 @@ body {
   min-height: 44px;
 }
 
+@media (min-width: 768px) {
+  .site-language-switch {
+    margin-left: 4px;
+    padding-left: 8px;
+    border-left: 1px solid var(--rule);
+  }
+}
+
+a.site-language-option {
+  color: var(--ink-2);
+  transition: color 140ms ease-out;
+}
+
 .site-language-option[aria-current] {
-  text-decoration: underline;
-  text-underline-offset: 0.28em;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 a.site-language-option:hover,
@@ -471,11 +484,6 @@ a.site-language-option:focus-visible {
   letter-spacing: 0.06em;
   color: var(--ink-2);
   vertical-align: 0.28em;
-}
-
-/* Mark the About link in the mobile menu. */
-.site-nav-mobile-link:nth-child(n + 4)::before {
-  content: "\2192" / "";
 }
 
 .site-nav-mobile-link:hover,

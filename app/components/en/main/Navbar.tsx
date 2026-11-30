@@ -121,10 +121,8 @@ const Navbar = () => {
               </a>
               <Link href="/clientworks" prefetch={false} className="site-nav-mobile-link block px-[var(--margin)] py-3 font-panno text-[20px] font-medium tracking-[-0.02em] animate-fadeInUp" style={{ animationDelay: '0.15s' }}>
                 Client Work
-                <span className="type-label inline-flex items-center gap-1 ml-3 align-middle text-ink-2">
-                  <RxLockClosed aria-hidden="true" className="h-4 w-4" />
-                  Password protected
-                </span>
+                <RxLockClosed aria-hidden="true" className="inline-block h-4 w-4 ml-2 align-middle text-ink-2" />
+                <span className="sr-only">(password protected)</span>
               </Link>
               <a href="/aboutme" className="site-nav-mobile-link block px-[var(--margin)] py-3 font-panno text-[20px] font-medium tracking-[-0.02em] animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
                 About
@@ -150,9 +148,7 @@ const Navbar = () => {
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className={`h-5 w-5 cursor-pointer transition-transform duration-300 ease-out ${
-                  isMenuOpen ? 'rotate-90' : 'rotate-0'
-                }`}
+                className="h-5 w-5 cursor-pointer"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -161,7 +157,7 @@ const Navbar = () => {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M4 6h16M4 12h16m-7 6h7"
+                  d={isMenuOpen ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16m-7 6h7"}
                 />
               </svg>
             </button>

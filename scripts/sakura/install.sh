@@ -17,10 +17,16 @@ target="$home/www/portfolio-next"
 auth_file="$home/.portfolio-auth/htpasswd"
 state_dir="$home/.portfolio-deploy"
 
-test -d "$upload_dir" && test ! -L "$upload_dir"
+test -d "$upload_dir"
+test ! -L "$upload_dir"
 test -s "$auth_file"
-test -d "$home/www" && test ! -L "$home/www"
+test -d "$home/www"
+test ! -L "$home/www"
 mkdir -p -m 700 "$state_dir"
+# A lock older than 30 minutes was left by a deploy that was killed before its EXIT trap ran.
+if [ -n "$(find "$state_dir/lock" -maxdepth 0 -mmin +30 2>/dev/null)" ]; then
+  rmdir "$state_dir/lock"
+fi
 if ! mkdir "$state_dir/lock"; then
   echo 'Another portfolio deployment holds the lock.' >&2
   exit 1
@@ -42,9 +48,9 @@ fi
 site="$upload_dir/site"
 mkdir "$site"
 tar -xf "$upload_dir/site.tar.gz" -C "$site"
-test -f "$site/index.html" && test -f "$site/en.html"
-test -f "$site/clientworks.html" && test -f "$site/clientworks_jp.html"
-test -f "$site/clientworks.txt" && test -f "$site/clientworks_jp.txt"
+for required in index.html en.html clientworks.html clientworks_jp.html clientworks.txt clientworks_jp.txt; do
+  test -f "$site/$required"
+done
 
 write_auth() {
   cat <<AUTH
@@ -82,7 +88,7 @@ RewriteRule ^jp(?:/jp)?/?$ / [R=301,END]
 RewriteCond %{THE_REQUEST} "[[:space:]]/+index\.html[/[:space:]?]"
 RewriteRule ^index\.html/?$ / [R=301,END]
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{DOCUMENT_ROOT}/\$1.html -f
+RewriteCond ${target}/\$1.html -f
 RewriteRule ^(.+?)/?$ \$1.html [L]
 
 <FilesMatch "^opengraph-image-[a-z0-9]+$">
