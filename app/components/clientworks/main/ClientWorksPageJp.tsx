@@ -82,7 +82,7 @@ const ClientWorksPageJp = ({
         <ClientWorksStack intro="これらのクライアントサイトの制作・運用で使用した技術です。" />
       </div>
       <div className="w-full snap-section">
-        <Footer />
+        <Footer index="02" />
       </div>
     </main>
   );

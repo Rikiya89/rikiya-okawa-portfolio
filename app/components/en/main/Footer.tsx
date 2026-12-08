@@ -14,12 +14,12 @@ const SOCIAL_ICONS: Record<string, IconType> = {
 
 const EMAIL = "rikiyadazo89@gmail.com";
 
-const Footer = () => {
+const Footer = ({ index }: { index?: string }) => {
   return (
     <footer className="portfolio-footer relative w-full border-t border-ink text-ink">
       <div className="page-grid pt-14 pb-8 md:pt-20 lg:pt-24">
         <div className="section-head__bar type-label">
-          <span><span className="section-head__index">05</span>Contact</span>
+          <span>{index && <span className="section-head__index">{index}</span>}Contact</span>
         </div>
 
         <div className="grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-x-[var(--gutter)] gap-y-12 pt-10 md:pt-14">

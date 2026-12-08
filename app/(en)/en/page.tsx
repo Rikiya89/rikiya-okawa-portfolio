@@ -14,7 +14,7 @@ export default function Home() {
         <Lab />
         <ClientWorkTeaser />
         <Toolkit />
-        <Footer />
+        <Footer index="05" />
       </div>
     </main>
   );

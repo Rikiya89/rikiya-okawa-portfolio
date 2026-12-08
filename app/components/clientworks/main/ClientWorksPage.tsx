@@ -82,7 +82,7 @@ const ClientWorksPage = ({
         <ClientWorksStack />
       </div>
       <div className="w-full snap-section">
-        <Footer />
+        <Footer index="02" />
       </div>
     </main>
   );

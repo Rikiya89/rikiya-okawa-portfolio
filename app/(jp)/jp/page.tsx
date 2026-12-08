@@ -19,7 +19,7 @@ export default function Home() {
         />
         <ClientWorkJp />
         <Toolkit />
-        <Footer />
+        <Footer index="05" />
       </div>
     </main>
   );
