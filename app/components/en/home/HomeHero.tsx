@@ -28,19 +28,20 @@ const HomeHero = () => {
         className="page-grid relative z-10 pt-[calc(var(--nav-h)+56px)] xl:grid xl:items-center xl:gap-x-[var(--gutter)] xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]"
       >
         <div className="max-w-[680px] flex flex-col text-start">
-          <p
+          <h1
             style={{ animationDelay: "0ms" }}
             className="hero-in section-head__bar type-label"
           >
             <span>Creative Developer / Creative Technologist</span>
-          </p>
+            <span className="shrink-0 whitespace-nowrap">Rikiya Okawa</span>
+          </h1>
 
-          <h1
+          <p
             lang="en"
             className="type-display mt-8 md:mt-10 text-[11.4vw] md:text-[7.6vw] lg:text-[clamp(60px,6.2vw,84px)] xl:text-[clamp(60px,5.4vw,84px)] text-balance"
           >
             I build <span>generative systems</span> and interactive prototypes for brands<span className="text-signal">.</span>
-          </h1>
+          </p>
 
           <p
             style={{ animationDelay: "120ms" }}
