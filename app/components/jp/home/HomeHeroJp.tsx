@@ -28,23 +28,23 @@ const HomeHeroJp = () => {
         className="page-grid relative z-10 pt-[calc(var(--nav-h)+56px)] xl:grid xl:items-center xl:gap-x-[var(--gutter)] xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)]"
       >
         <div className="max-w-[680px] flex flex-col text-start">
-          <p
+          <h1
             style={{ animationDelay: "0ms" }}
             className="hero-in section-head__bar type-label"
           >
-            <span>
+            <span lang="en">
               <span className="whitespace-nowrap">Front-end Engineer /</span>{" "}
               <span className="whitespace-nowrap">Creative Developer</span>
             </span>
-            <span lang="ja" className="shrink-0 whitespace-nowrap">大川力也</span>
-          </p>
+            <span className="shrink-0 whitespace-nowrap">大川力也</span>
+          </h1>
 
-          <h1
+          <p
             lang="en"
             className="type-display mt-8 md:mt-10 text-[11.4vw] md:text-[7.6vw] lg:text-[clamp(60px,6.2vw,84px)] xl:text-[clamp(60px,5.4vw,84px)] text-balance"
           >
             Fast, accessible <span>front-end</span> for brands that ship often<span className="text-signal">.</span>
-          </h1>
+          </p>
 
           <p
             style={{ animationDelay: "120ms" }}

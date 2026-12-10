@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/jp/main/Navbar";
+import PersonJsonLd from "@/components/common/PersonJsonLd";
 
 const title = "プロフィール | 大川力也 (Rikiya Okawa)";
 const description =
@@ -30,6 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <div lang="ja">
+      <PersonJsonLd lang="ja" />
       <Navbar />
       {children}
     </div>

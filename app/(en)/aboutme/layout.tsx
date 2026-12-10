@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/en/main/Navbar";
+import PersonJsonLd from "@/components/common/PersonJsonLd";
 
 const title = "About — Rikiya Okawa";
 const description =
@@ -30,6 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <div lang="en">
+      <PersonJsonLd lang="en" />
       <Navbar />
       {children}
     </div>
