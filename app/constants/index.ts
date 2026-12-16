@@ -1,4 +1,6 @@
 
+export const EMAIL = "rikiyadazo89@gmail.com";
+
 export const Socials = [
   {
     name: "Instagram",

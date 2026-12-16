@@ -41,6 +41,7 @@ export default function JpProjectDetail({ project, details, inModal = false }: J
   return (
     <ProjectModalContent
       title={project.title}
+      question={details?.question}
       description={details?.intro ?? project.description}
       role={details?.role}
       techStack={details?.techStack}

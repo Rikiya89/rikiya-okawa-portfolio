@@ -40,6 +40,7 @@ export default function EnProjectDetail({ project, details, inModal = false }: E
   return (
     <ProjectModalContent
       title={project.title}
+      question={details?.question}
       description={details?.intro ?? project.description}
       role={details?.role}
       techStack={details?.techStack}

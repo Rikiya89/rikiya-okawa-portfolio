@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { EMAIL } from "@/constants";
 import { clientFeatured, clientNames } from "@/lib/homeEn";
 import { jpClientProjects } from "@/lib/clientProjectsJp";
 import SectionHeading from "@/components/en/home/SectionHeading";
@@ -48,10 +49,12 @@ const ClientWorkJp = () => {
           <Link href="/clientworks_jp" prefetch={false} className="link-arrow type-label w-fit">
             すべてのクライアントワーク →
           </Link>
-          <span className="flex w-full flex-col items-start gap-1 md:w-auto md:flex-row md:items-center">
-            <ProtectedLabel />
-            <span className="type-label fg-2 text-jp-wrap">— ID・パスワードはお問い合わせください</span>
-          </span>
+          <a
+            href={`mailto:${EMAIL}?subject=${encodeURIComponent("業務実績の閲覧希望")}`}
+            className="link-arrow type-label w-fit"
+          >
+            メールで閲覧を申し込む
+          </a>
         </div>
       </div>
     </section>

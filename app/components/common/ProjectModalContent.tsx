@@ -4,6 +4,7 @@ import Image from "next/image";
 
 type Props = {
   title: string;
+  question?: string;
   description?: string;
   role?: string;
   techStack?: string[];
@@ -20,6 +21,7 @@ type Props = {
 
 export default function ProjectModalContent({
   title,
+  question,
   description,
   role,
   techStack,
@@ -55,6 +57,11 @@ export default function ProjectModalContent({
           <h1 className={`type-headline text-[28px] md:text-[40px] text-ink ${isJp ? "text-jp-wrap" : "text-balance"}`}>
             {title}
           </h1>
+          {question && (
+            <p className={`mt-3 text-[17px] md:text-[19px] leading-[1.4] text-ink border-l-2 border-signal pl-3 ${wrap}`}>
+              {question}
+            </p>
+          )}
           {role && (
             <p className={`type-mono mt-3 text-ink-2 ${wrap}`}>{role}</p>
           )}

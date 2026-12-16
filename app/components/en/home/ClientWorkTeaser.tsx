@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { EMAIL } from "@/constants";
 import { RxLockClosed } from "react-icons/rx";
 import { clientFeatured, clientNames } from "@/lib/homeEn";
 import { projects } from "@/lib/projects";
@@ -51,10 +52,12 @@ const ClientWorkTeaser = () => {
           <Link href="/clientworks" prefetch={false} className="link-arrow type-label w-fit">
             All client work →
           </Link>
-          <span className="type-label inline-flex items-center gap-1.5 fg-2">
-            <RxLockClosed aria-hidden="true" className="h-3.5 w-3.5" />
-            Password protected — credentials on request
-          </span>
+          <a
+            href={`mailto:${EMAIL}?subject=${encodeURIComponent("Client work access request")}`}
+            className="link-arrow type-label w-fit"
+          >
+            Request access by email
+          </a>
         </div>
       </div>
     </section>

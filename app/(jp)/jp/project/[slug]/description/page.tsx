@@ -71,6 +71,9 @@ export default async function DescriptionPage({ params }: Params) {
         </div>
         <div className="mb-8">
           <h1 className="type-headline text-[36px] md:text-[56px] lg:text-[64px] text-balance">{details?.title ?? p.title}</h1>
+          {details?.question && (
+            <p className="mt-5 text-[20px] md:text-[24px] leading-[1.4] text-ink max-w-[36ch] border-l-2 border-signal pl-4 text-jp-wrap">{details.question}</p>
+          )}
           {details?.role && <p className="type-mono mt-4 text-ink-2 max-w-[80ch]">{details.role}</p>}
         </div>
 

@@ -43,30 +43,30 @@ const HomeHeroJp = () => {
             lang="en"
             className="type-display mt-8 md:mt-10 text-[11.4vw] md:text-[7.6vw] lg:text-[clamp(60px,6.2vw,84px)] xl:text-[clamp(60px,5.4vw,84px)] text-balance"
           >
-            Fast, accessible <span>front-end</span> for brands that ship often<span className="text-signal">.</span>
+            Fast, accessible <span className="whitespace-nowrap">front-end</span> for brands that ship often<span className="text-signal">.</span>
           </p>
 
           <p
             style={{ animationDelay: "120ms" }}
             className="hero-in mt-8 md:mt-10 text-[16px] md:text-[18px] leading-[1.65] fg-2 max-w-[54ch] text-jp-wrap"
           >
-            こんにちは、大川力也です。Webエンジニアとして、グローバルブランドから国内メーカーまで、サイト運用・改善・LP制作を担当しています。HTML/SCSS/JavaScript、WordPress、Astroでの実装に加え、個人制作ではNext.js/TypeScriptやGLSLにも取り組んでいます。パフォーマンスとアクセシビリティを両立した、体験価値の高いWebを実装します。
+            大川力也です。グローバルブランドや国内メーカーのサイト運用・改善、LP制作を担当しています。個人制作では、Next.jsとGLSLを使って、操作に応じて変化するグラフィックスを探求しています。
           </p>
 
           <div
             style={{ animationDelay: "200ms" }}
             className="hero-in mt-10 flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3">
             <a
-              href="#work"
+              href="#client-work"
               className="button-primary px-6 py-3 min-h-[48px]"
             >
-              制作実績を見る <span aria-hidden="true">↓</span>
+              業務実績を見る <span aria-hidden="true">↓</span>
             </a>
             <a
-              href="/about-me_jp"
+              href="#work"
               className="button-secondary px-6 py-3 min-h-[48px]"
             >
-              About me
+              制作事例を見る <span aria-hidden="true">↓</span>
             </a>
           </div>
 

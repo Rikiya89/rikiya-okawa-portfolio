@@ -3,7 +3,7 @@ import { RxGithubLogo, RxLinkedinLogo } from "react-icons/rx";
 import { FaInstagram } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import type { IconType } from "react-icons";
-import { Socials } from "@/constants";
+import { EMAIL, Socials } from "@/constants";
 
 const SOCIAL_ICONS: Record<string, IconType> = {
   Instagram: FaInstagram,
@@ -11,8 +11,6 @@ const SOCIAL_ICONS: Record<string, IconType> = {
   X: FaXTwitter,
   Linkedin: RxLinkedinLogo,
 };
-
-const EMAIL = "rikiyadazo89@gmail.com";
 
 const Footer = ({ index }: { index?: string }) => {
   return (
