@@ -34,7 +34,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "線幅を光学的に補正し、32px のアプリアイコンでも線が潰れない",
       "環境変数や API キーがなくても動く",
     ],
-    techStack: ["Next.js", "TypeScript", "SVG", "OKLCH", "React", "SCSS Modules"],
+    techStack: ["Next.js", "TypeScript", "SVG", "OKLCH", "SCSS Modules"],
   },
   "shibuya-french-festival-2026": {
     title: "渋谷フレンチフェスティバル2026 Webサイト",
@@ -48,7 +48,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "アクセシビリティに配慮したカルーセル、タブ、アコーディオン、開閉式カード、ナビゲーション、ネイティブdialogモーダルを実装",
       "共通のヘッダー・フッター・FAQ、デザイン変数、ブレークポイント、アニメーション処理を、再利用しやすい形に整理",
       "クラシックWordPressテーマにGravity Formsを組み込み、環境別のフォームID、入力検証、確認、AJAX送信、完了ページへの遷移を実装",
-      "GulpでSCSSをコンパイルする環境と、WordPress・MariaDB・ローカルメールテストを含むDocker環境を構築"
+      "GulpでSCSSをコンパイルする環境と、WordPress・MySQL・ローカルメールテストを含むDocker環境を構築"
     ],
     outcomes: [
       "店舗ごとに繰り返していたマークアップを、1か所に集約したデータからの自動描画に置き換え",
@@ -57,20 +57,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "WordPressの利用は動的なお問い合わせページだけにとどめ、キャンペーンコンテンツは静的配信のままにするハイブリッド構成",
       "環境に応じて切り替わるフォーム連携と、共有アセットをWordPressテーマへ同期するスクリプトを用意"
     ],
-    techStack: [
-      "HTML5",
-      "SCSS",
-      "JavaScript (ES6)",
-      "WordPress",
-      "PHP",
-      "Gravity Forms",
-      "Swiper.js",
-      "Server Side Includes (SSI)",
-      "Gulp",
-      "Dart Sass",
-      "Docker",
-      "MariaDB"
-    ]
+    techStack: ["HTML", "SCSS", "JavaScript", "WordPress", "PHP", "MySQL"]
   },
   "emotional-echoes-p5js": {
     title: "Emotional Echoes: Multilingual Typography Experiment",
@@ -92,20 +79,14 @@ const detailsMap: Record<string, ProjectDetails> = {
       "ジェネラティブアート、インタラクション設計、Creative Coding の取り組みを、コミュニティの場で公開",
       "感情ホイールを使った表現で、メンタルヘルスをテーマにした企画ともつなげた",
     ],
-    techStack: [
-      "p5.js",
-      "JavaScript",
-      "Creative Coding",
-      "Generative Art",
-      "インタラクションデザイン",
-    ],
+    techStack: ["p5.js", "JavaScript"],
   },
   "portfolio-website": {
     title: "ポートフォリオサイト",
     role: "役割: Webエンジニア — 企画・設計・実装・ビルド環境構築",
     intro:
       "自分の制作実績とプロフィールをまとめたポートフォリオサイトを作りました。SCSSとGulp/webpackで開発環境を整え、保守しやすく更新しやすい構成にしています。JavaScriptによるアニメーションで自分のイメージに合った雰囲気を出しつつ、PCでもモバイルでも見やすいUIにしました。",
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp", "webpack", "Babel"],
+    techStack: ["HTML", "SCSS", "JavaScript", "Gulp", "webpack"],
   },
   "udemy-business": {
     title: "Udemy Interview メディアサイト",
@@ -127,7 +108,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "複数のタクソノミーによる絞り込みの導線を整理し、目的の記事にたどり着きやすく",
       "検索処理と表示ロジックを整理し、保守しやすく",
     ],
-    techStack: ["WordPress", "PHP", "ACF Pro", "MySQL", "Docker", "WP-CLI", "Nginx", "Udemy REST API", "Node.js", "Gulp"],
+    techStack: ["WordPress", "PHP", "Udemy REST API", "MySQL", "Docker"],
   },
   "timerland-official": {
     title: "Timberland公式サイト",
@@ -140,7 +121,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "安定した運用で、ブランドの信頼性を維持",
       "レスポンシブデザインで、さまざまなデバイスに対応",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
   "vans-official": {
     title: "VANS公式サイト",
@@ -153,7 +134,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "トレンドを意識したUIで、ブランドの魅力を伝える",
       "安定した運用のもとで、継続的に改善",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
   "vans-news": {
     title: "VANS ニュース開発システム",
@@ -174,7 +155,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "繰り返し発生する画像の準備と、ビルド出力の同期を自動化",
       "編集するソースと生成ファイルを分け、保守しやすく",
     ],
-    techStack: ["Astro", "TypeScript", "Node.js", "Sass / SCSS", "Sharp", "HTML", "JavaScript"],
+    techStack: ["Astro", "TypeScript", "SCSS", "Sharp", "Node.js"],
   },
   "lacoste-official": {
     title: "Lacoste公式サイト",
@@ -187,7 +168,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "公開前のQAを徹底し、主要デバイスでの表示崩れを防止",
       "マーケティング/ECチームと連携し、価格やバナーの差し替えを同日中に対応",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
   "mhd-official": {
     title: "MHD公式サイト",
@@ -200,7 +181,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "パフォーマンスチューニングで、全体的なユーザー体験を改善",
       "最適化後のパフォーマンスを保ち、サイトを安定して運用",
     ],
-    techStack: ["JavaScript", "HTML", "CSS", "Node.js", "Gulp"],
+    techStack: ["HTML", "CSS", "JavaScript"],
   },
   "meiji-official": {
     title: "明治公式サイト",
@@ -213,7 +194,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "ファミリー層を意識した配色・図版のガイドラインに沿って、安心感のあるデザインに",
       "マーケティングチームからの文言・価格の修正依頼に、当日対応できるフローを整備",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
   "kikkoman-official": {
     title: "キッコーマン公式サイト",
@@ -226,7 +207,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "食品ブランド特有の注意事項や栄養情報をテンプレート化し、校正の工数を削減",
       "マーケティングチームと連携し、キャンペーン期間中の更新依頼に即日対応",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
   "react-weather-app": {
     title: "React Weather App",
@@ -265,7 +246,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "レスポンシブ UI、フォーカスモード、ライブ分析で使いやすさを向上",
       "UI、ゲームロジック、保存、翻訳を分離し、保守しやすい構成に整理",
     ],
-    techStack: ["JavaScript", "HTML", "CSS", "Vite", "MediaPipe FaceMesh", "localStorage", "p5.js"],
+    techStack: ["JavaScript", "p5.js", "MediaPipe FaceMesh", "Vite"],
   },
   "iphone14-clone-3d": {
     title: "3D iPhone Product Page",
@@ -285,7 +266,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "見やすさと操作性を両立し、製品の魅力が伝わりやすく",
       "メンテナンスしやすいコンポーネント構成",
     ],
-    techStack: ["React", "JavaScript", "WebGi（3D）", "GSAP / ScrollTrigger", "CSS", "Vite"],
+    techStack: ["React", "JavaScript", "WebGi", "GSAP / ScrollTrigger"],
   },
   "guardians-of-the-moon": {
     title: "Guardians of the Moon",
@@ -308,15 +289,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "距離に応じて変わるスコアとポップアップで、ゲーム性を高めた",
       "機能ごとにスクリプトを分け、再利用しやすく読みやすい構成",
     ],
-    techStack: [
-      "C#",
-      "Unity（UnityEngine / UnityEngine.UI）",
-      "TextMeshPro",
-      "XR Interaction Toolkit",
-      "Animator（アニメーション制御）",
-      "AudioSource / AudioClip（BGM・SFX）",
-      "プレハブ / Gizmos",
-    ],
+    techStack: ["Unity", "C#", "XR Interaction Toolkit", "TextMeshPro"],
   },
   "dickies-official": {
     title: "Dickies公式サイト",
@@ -329,7 +302,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "マルチデバイス対応で、スマートフォンからデスクトップまで見やすく表示",
       "実用性を重視したデザインで、使いやすさを向上",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
 };
 

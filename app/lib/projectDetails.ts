@@ -44,7 +44,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "App icons stay legible down to 32px through optical stroke correction",
       "Runs with no environment variables or API keys",
     ],
-    techStack: ["Next.js", "TypeScript", "SVG", "OKLCH", "React", "SCSS Modules"],
+    techStack: ["Next.js", "TypeScript", "SVG", "OKLCH", "SCSS Modules"],
   },
   "shibuya-french-festival-2026": {
     "title": "Shibuya French Festival 2026 Website",
@@ -57,7 +57,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Built accessible carousels, tabs, accordions, expandable cards, navigation and native dialog modals",
       "Set up shared headers, footers, FAQ content, design variables, breakpoints and animation behavior for reuse",
       "Integrated Gravity Forms into a classic WordPress theme, with environment-specific form IDs, validation, a review step, AJAX submission and completion routing",
-      "Set up Gulp-based SCSS compilation and a Docker environment with WordPress, MariaDB and local mail testing"
+      "Set up Gulp-based SCSS compilation and a Docker environment with WordPress, MySQL and local mail testing"
     ],
     "outcomes": [
       "Replaced repetitive restaurant markup with rendering from a single data source",
@@ -66,20 +66,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Used a hybrid setup: WordPress only on the dynamic contact routes, with campaign content still delivered statically",
       "Made the form integration environment-aware and scripted the syncing of shared assets into the WordPress theme"
     ],
-    "techStack": [
-      "HTML5",
-      "SCSS",
-      "JavaScript (ES6)",
-      "WordPress",
-      "PHP",
-      "Gravity Forms",
-      "Swiper.js",
-      "Server Side Includes (SSI)",
-      "Gulp",
-      "Dart Sass",
-      "Docker",
-      "MariaDB"
-    ]
+    "techStack": ["HTML", "SCSS", "JavaScript", "WordPress", "PHP", "MySQL"]
   },
   "emotional-echoes-p5js": {
     title: "Emotional Echoes: Multilingual Typography Experiment",
@@ -105,20 +92,14 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Shown in a public community curation as an example of generative art, interaction design and creative coding",
       "Tied the concept to Mental Health Awareness prompts through exploring feelings with an emotion wheel",
     ],
-    techStack: [
-      "p5.js",
-      "JavaScript",
-      "Creative Coding",
-      "Generative Art",
-      "Interaction Design",
-    ],
+    techStack: ["p5.js", "JavaScript"],
   },
   "portfolio-website": {
     title: "Portfolio Website",
     role: "Role: Web Engineer — Planning, Design, Implementation, Build Environment Setup",
     intro:
       "Built a portfolio website that brings together project work and profile details. Set up SCSS with Gulp and webpack so the site is easy to maintain and update, added JavaScript animations to match the intended tone, and tuned the UI for desktop and mobile.",
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp", "webpack", "Babel"],
+    techStack: ["HTML", "SCSS", "JavaScript", "Gulp", "webpack"],
   },
   "udemy-business": {
     title: "Udemy Interview Media Site",
@@ -139,7 +120,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Filters across several taxonomies make it easier to reach the article you want",
       "Organized the search flow and rendering logic so the code is easier to maintain",
     ],
-    techStack: ["WordPress", "PHP", "ACF Pro", "MySQL", "Docker", "WP-CLI", "Nginx", "Udemy REST API", "Node.js", "Gulp"]
+    techStack: ["WordPress", "PHP", "Udemy REST API", "MySQL", "Docker"]
   },
   "timerland-official": {
     title: "Timberland Official Website",
@@ -152,7 +133,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Kept operations stable and the brand presentation consistent",
       "Built responsive pages that display well across devices",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
   "vans-official": {
     title: "VANS Official Website",
@@ -165,7 +146,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Delivered stylish front-end work in step with current trends",
       "Kept the site running reliably and kept improving it",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
   "vans-news": {
     title: "VANS News Development System",
@@ -185,7 +166,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Automated the repetitive asset preparation and build-output syncing",
       "Kept editable source content separate from generated preview and production files, which makes maintenance easier",
     ],
-    techStack: ["Astro", "TypeScript", "Node.js", "Sass / SCSS", "Sharp", "HTML", "JavaScript"],
+    techStack: ["Astro", "TypeScript", "SCSS", "Sharp", "Node.js"],
   },
   "lacoste-official": {
     title: "Lacoste Official Website",
@@ -198,7 +179,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Ran thorough QA before launch, with no display issues across the major devices",
       "Worked with the marketing and EC teams to finish price and banner updates the same day",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
   "mhd-official": {
     title: "MHD Official Website",
@@ -211,7 +192,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Performance tuning improved the overall user experience",
       "Kept the site running stably with the optimized performance",
     ],
-    techStack: ["JavaScript", "HTML", "CSS", "Node.js", "Gulp"],
+    techStack: ["HTML", "CSS", "JavaScript"],
   },
   "meiji-official": {
     title: "Meiji Official Website",
@@ -224,7 +205,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Followed the color and illustration guidelines for family audiences to give the pages a reassuring look",
       "Set up a workflow to handle copy and pricing revisions from the marketing team the same day",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
   "kikkoman-official": {
     title: "Kikkoman Official Website",
@@ -237,7 +218,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Made templates for food-specific notices and nutrition information to cut down proofreading",
       "Worked with the marketing team to handle update requests the same day during campaigns",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
   "react-weather-app": {
     title: "React Weather App",
@@ -279,7 +260,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "A responsive layout, a focus mode, countdowns and live analytics make it easier to use",
       "Split the app into separate UI, gameplay, storage, audio and translation layers",
     ],
-    techStack: ["JavaScript", "HTML", "CSS", "Vite", "MediaPipe FaceMesh", "localStorage", "p5.js"],
+    techStack: ["JavaScript", "p5.js", "MediaPipe FaceMesh", "Vite"],
   },
   "iphone14-clone-3d": {
     title: "3D iPhone Product Page",
@@ -298,7 +279,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Balanced how well the product shows against how easy the page is to use",
       "A component structure that is easy to maintain",
     ],
-    techStack: ["React", "JavaScript", "WebGi (3D)", "GSAP / ScrollTrigger", "CSS", "Vite"],
+    techStack: ["React", "JavaScript", "WebGi", "GSAP / ScrollTrigger"],
   },
   "guardians-of-the-moon": {
     title: "Guardians of the Moon",
@@ -325,15 +306,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Distance-based scores and popups give players clear feedback as they shoot",
       "A modular script structure keeps the code reusable and readable",
     ],
-    techStack: [
-      "C#",
-      "Unity (UnityEngine / UnityEngine.UI)",
-      "TextMeshPro",
-      "XR Interaction Toolkit",
-      "Animator (animation control)",
-      "AudioSource / AudioClip (BGM / SFX)",
-      "Prefab / Gizmos",
-    ],
+    techStack: ["Unity", "C#", "XR Interaction Toolkit", "TextMeshPro"],
   },
   "dickies-official": {
     title: "Dickies Official Website",
@@ -346,7 +319,7 @@ const detailsMap: Record<string, ProjectDetails> = {
       "Pages display well on every device, from smartphones to desktops",
       "A practical design that is easy to use",
     ],
-    techStack: ["HTML", "SCSS", "JavaScript", "Node.js", "Gulp"],
+    techStack: ["HTML", "SCSS", "JavaScript"],
   },
 };
 

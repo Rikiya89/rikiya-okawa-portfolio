@@ -56,11 +56,11 @@ export const toolkit: { title: string; items: string[] }[] = [
 export const clientStack: { title: string; items: string[] }[] = [
   {
     title: "Front-end",
-    items: ["HTML", "CSS / SCSS", "JavaScript", "TypeScript", "Astro", "Swiper.js"],
+    items: ["HTML", "CSS / SCSS", "JavaScript", "TypeScript", "Astro"],
   },
   {
     title: "CMS & back-end",
-    items: ["WordPress", "PHP", "ACF Pro", "Gravity Forms", "MySQL / MariaDB", "REST API integration"],
+    items: ["WordPress", "PHP", "MySQL", "REST API integration"],
   },
   {
     title: "Build & environment",
